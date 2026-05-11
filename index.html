@@ -1,119 +1,402 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="scroll-smooth">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
-    <!-- <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css"> -->
-    <link rel="stylesheet" href="style.css">
-    <link rel="stylesheet" href="/all.css">
-    <title>Rafat's Website</title>
-</head>
-<body>
+    <title>Rafat Ashraf | Cloud & DevOps Engineer</title>
+    <meta name="description" content="Professional Portfolio of Rafat Ashraf - Cloud/DevOps Engineer specializing in AWS, Terraform, and Kubernetes.">
     
-    <header>
-        <a href="#" class="logo"> ENG \ Rafat  Ashraf</a>
-        <nav class="navigation">
-            <a href="#services">Services</a>
-            <a href="#projects">Projects</a>
-            <a href="#contact">Contact</a>
-        </nav>
+    <!-- Tailwind CSS via CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Fonts: Plus Jakarta Sans for UI, JetBrains Mono for Code -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        brand: {
+                            dark: '#020617', // Slate-950
+                            surface: '#0f172a', // Slate-900
+                            accent: '#38bdf8', // Sky-400
+                            success: '#10b981', // Emerald-500
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Plus Jakarta Sans', 'sans-serif'],
+                        mono: ['JetBrains Mono', 'monospace'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body { background-color: #020617; color: #f1f5f9; }
+        .glass-card {
+            background: rgba(15, 23, 42, 0.6);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(56, 189, 248, 0.1);
+            transition: all 0.3s ease;
+        }
+        .glass-card:hover {
+            border-color: rgba(56, 189, 248, 0.4);
+            transform: translateY(-4px);
+        }
+        .terminal-header {
+            background: rgba(30, 41, 59, 0.7);
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+        }
+        .timeline-line {
+            background: linear-gradient(to bottom, #38bdf8 0%, #10b981 100%);
+        }
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #020617; }
+        ::-webkit-scrollbar-thumb { background: #1e293b; border-radius: 10px; }
+        ::-webkit-scrollbar-thumb:hover { background: #38bdf8; }
+    </style>
+</head>
+<body class="font-sans antialiased">
+
+    <!-- Navigation -->
+    <nav class="fixed w-full z-50 top-0 bg-brand-dark/80 backdrop-blur-md border-b border-white/5">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16">
+                <div class="flex items-center">
+                    <span class="font-mono text-brand-accent font-bold text-xl tracking-tighter">
+                        <i class="fa-solid fa-terminal mr-2"></i>ROOT@RAFAT:~$
+                    </span>
+                </div>
+                <div class="hidden md:block">
+                    <div class="ml-10 flex items-baseline space-x-8">
+                        <a href="#about" class="text-slate-300 hover:text-brand-accent px-3 py-2 text-sm font-medium transition-colors">Stack</a>
+                        <a href="#experience" class="text-slate-300 hover:text-brand-accent px-3 py-2 text-sm font-medium transition-colors">Journey</a>
+                        <a href="#projects" class="text-slate-300 hover:text-brand-accent px-3 py-2 text-sm font-medium transition-colors">Projects</a>
+                        <a href="#certs" class="text-slate-300 hover:text-brand-accent px-3 py-2 text-sm font-medium transition-colors">Certs</a>
+                        <a href="mailto:contact@rafatashraf.com" class="bg-brand-accent/10 text-brand-accent border border-brand-accent/20 hover:bg-brand-accent hover:text-brand-dark px-4 py-2 rounded-md text-sm font-bold transition-all">Get In Touch</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <header class="pt-32 pb-16 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto min-h-screen flex flex-col justify-center">
+        <div class="grid lg:grid-cols-2 gap-12 items-center">
+            <div>
+                <h2 class="text-brand-accent font-mono mb-4 text-lg">System.init()</h2>
+                <h1 class="text-5xl md:text-7xl font-extrabold mb-6 tracking-tight">
+                    Rafat Ashraf <span class="text-transparent bg-clip-text bg-gradient-to-r from-brand-accent to-brand-success">Koliab</span>
+                </h1>
+                <p class="text-slate-400 text-lg md:text-xl mb-8 max-w-xl leading-relaxed">
+                    Cloud & DevOps Engineer architecting scalable, automated cloud infrastructures with high-availability and security at the core.
+                </p>
+                
+                <div class="flex gap-4 mb-12">
+                    <a href="#" class="p-3 bg-slate-900 border border-white/10 rounded-full hover:text-brand-accent transition-colors"><i class="fa-brands fa-github text-xl"></i></a>
+                    <a href="#" class="p-3 bg-slate-900 border border-white/10 rounded-full hover:text-brand-accent transition-colors"><i class="fa-brands fa-linkedin text-xl"></i></a>
+                    <a href="#" class="p-3 bg-slate-900 border border-white/10 rounded-full hover:text-brand-accent transition-colors"><i class="fa-solid fa-envelope text-xl"></i></a>
+                </div>
+            </div>
+
+            <!-- Terminal Mockup -->
+            <div class="relative">
+                <div class="absolute -inset-1 bg-gradient-to-r from-brand-accent to-brand-success rounded-lg blur opacity-20"></div>
+                <div class="relative bg-slate-900 rounded-lg overflow-hidden border border-white/10 shadow-2xl">
+                    <div class="terminal-header px-4 py-2 flex items-center gap-2">
+                        <div class="w-3 h-3 rounded-full bg-red-500/80"></div>
+                        <div class="w-3 h-3 rounded-full bg-yellow-500/80"></div>
+                        <div class="w-3 h-3 rounded-full bg-green-500/80"></div>
+                        <span class="ml-2 text-xs font-mono text-slate-500">bash — 80x24</span>
+                    </div>
+                    <div class="p-6 font-mono text-sm md:text-base space-y-3">
+                        <p class="text-brand-success">$ whoami</p>
+                        <p class="text-slate-300">Rafat Ashraf</p>
+                        <p class="text-brand-success">$ location</p>
+                        <p class="text-slate-300">Remote / On-site</p>
+                        <p class="text-brand-success">$ expertise</p>
+                        <p class="text-slate-300">["AWS", "Terraform", "Kubernetes", "CI/CD"]</p>
+                        <p class="text-brand-success">$ current_focus</p>
+                        <p class="text-slate-300">Optimizing infrastructure costs & reliability</p>
+                        <p class="animate-pulse inline-block w-2 h-5 bg-brand-accent align-middle"></p>
+                    </div>
+                </div>
+            </div>
+        </div>
     </header>
 
-    <!-- portofolio -->
+    <!-- Technical Toolbox -->
+    <section id="about" class="py-24 bg-brand-surface/50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl md:text-4xl font-bold mb-4">Technical <span class="text-brand-accent">Toolbox</span></h2>
+                <p class="text-slate-400">The technologies I use to build and scale production environments.</p>
+            </div>
 
-    <section class="main">
-        <div>
-            <h2>Hello I'm <span class="Rafat">Rafat</span> <br><span class="Web">Web Developer</span></h2>
-            <h3>I’m a highly skilled front-end developer <br> proficient in HTML, CSS, and JavaScript, <br> Specializes in designing user interfaces <br> that are  visually appealing, <br> smooth and easy to use.</h3>
-            <a href="#services" class="main-btn">View My Services</a>
-            <div class="social-icons">
-                <a href="#"><i class="fab fa-linkedin"></i></a>
-                <a href="#"><i class="fab fa-facebook"></i></a>
-                <a href="#"><i class="fab fa-twitter"></i></a>
-                <a href="#"><i class="fab fa-instagram"></i></a>
-                <a href="#"><i class="fa-brands fa-whatsapp"></i></a>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                <!-- Cloud -->
+                <div class="glass-card p-6 rounded-xl">
+                    <div class="w-12 h-12 bg-sky-500/10 rounded-lg flex items-center justify-center mb-6">
+                        <i class="fa-solid fa-cloud text-brand-accent text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-4">Cloud Services</h3>
+                    <ul class="space-y-2 font-mono text-sm text-slate-400">
+                        <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 bg-brand-accent rounded-full"></span> AWS (EKS, Lambda)</li>
+                        <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 bg-brand-accent rounded-full"></span> AWS (S3, VPC, EC2)</li>
+                        <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 bg-brand-accent rounded-full"></span> Nutanix Cloud</li>
+                    </ul>
+                </div>
+
+                <!-- DevOps/IaC -->
+                <div class="glass-card p-6 rounded-xl">
+                    <div class="w-12 h-12 bg-emerald-500/10 rounded-lg flex items-center justify-center mb-6">
+                        <i class="fa-solid fa-code-branch text-brand-success text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-4">DevOps & IaC</h3>
+                    <ul class="space-y-2 font-mono text-sm text-slate-400">
+                        <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 bg-brand-success rounded-full"></span> Terraform / Ansible</li>
+                        <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 bg-brand-success rounded-full"></span> Docker / Kubernetes</li>
+                        <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 bg-brand-success rounded-full"></span> GitHub Actions</li>
+                    </ul>
+                </div>
+
+                <!-- Networking -->
+                <div class="glass-card p-6 rounded-xl border-brand-accent/30 bg-brand-accent/5">
+                    <div class="w-12 h-12 bg-brand-accent/20 rounded-lg flex items-center justify-center mb-6">
+                        <i class="fa-solid fa-network-wired text-brand-accent text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-4">Networking</h3>
+                    <ul class="space-y-2 font-mono text-sm text-slate-400">
+                        <li class="flex items-center gap-2 text-white font-bold"><span class="w-1.5 h-1.5 bg-white rounded-full"></span> CCNA / CCNP</li>
+                        <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 bg-brand-accent rounded-full"></span> Routing & Switching</li>
+                        <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 bg-brand-accent rounded-full"></span> VPC Architecture</li>
+                    </ul>
+                </div>
+
+                <!-- Monitoring -->
+                <div class="glass-card p-6 rounded-xl">
+                    <div class="w-12 h-12 bg-orange-500/10 rounded-lg flex items-center justify-center mb-6">
+                        <i class="fa-solid fa-chart-line text-orange-400 text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-4">Observability</h3>
+                    <ul class="space-y-2 font-mono text-sm text-slate-400">
+                        <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 bg-orange-400 rounded-full"></span> Prometheus</li>
+                        <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 bg-orange-400 rounded-full"></span> Grafana</li>
+                        <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 bg-orange-400 rounded-full"></span> CloudWatch</li>
+                    </ul>
+                </div>
             </div>
         </div>
     </section>
 
-    <!-- skills -->
+    <!-- Experience Section -->
+    <section id="experience" class="py-24 max-w-5xl mx-auto px-4">
+        <div class="mb-16">
+            <h2 class="text-3xl font-bold mb-4 italic">Professional Journey_</h2>
+        </div>
 
-    <section class="cards" id="services">
+        <div class="relative">
+            <!-- Vertical Line -->
+            <div class="absolute left-0 md:left-1/2 transform md:-translate-x-1/2 h-full w-0.5 timeline-line opacity-30"></div>
 
-        <h2 class="title">Services</h2>
-
-        <div class="content">
-            <div class="card">
-                <div class="icon">
-                    <i class="fa-brands fa-html5"></i>
-                </div>
-                <div class="info">
-                    <h3>HTML</h3>
-                    <p>I am an experienced HTML professional, proficient in both project development and providing educational courses for beginners.</p>
+            <!-- Experience Item 1 -->
+            <div class="relative mb-16 md:mb-24">
+                <div class="flex flex-col md:flex-row items-center">
+                    <div class="flex flex-1 md:justify-end pr-0 md:pr-12 w-full">
+                        <div class="glass-card p-6 rounded-2xl w-full md:w-5/6 text-left md:text-right">
+                            <span class="text-brand-accent font-mono text-sm">2024 - Present</span>
+                            <h3 class="text-xl font-bold mt-1">DEPI Cloud Program</h3>
+                            <p class="text-slate-400 mb-4 font-semibold">Specialized Cloud Intern</p>
+                            <p class="text-sm text-slate-300 leading-relaxed italic">
+                                Optimized CI/CD pipelines <span class="text-brand-success font-bold">reducing deployment time by 60%</span> and enhancing cross-team collaboration.
+                            </p>
+                        </div>
+                    </div>
+                    <div class="absolute left-0 md:left-1/2 transform -translate-x-1/2 w-4 h-4 bg-brand-accent rounded-full border-4 border-slate-950 z-10 hidden md:block"></div>
+                    <div class="flex-1 hidden md:block"></div>
                 </div>
             </div>
 
-            <div class="card">
-                <div class="icon">
-                    <i class="fa-brands fa-css3-alt"></i>                
-                </div>
-                <div class="info">
-                    <h3>CSS</h3>
-                    <p>I am a proficient CSS specialist, skilled in both project implementation and teaching beginners.</p>
+            <!-- Experience Item 2 -->
+            <div class="relative mb-16 md:mb-24">
+                <div class="flex flex-col md:flex-row items-center">
+                    <div class="flex-1 hidden md:block"></div>
+                    <div class="absolute left-0 md:left-1/2 transform -translate-x-1/2 w-4 h-4 bg-brand-success rounded-full border-4 border-slate-950 z-10 hidden md:block"></div>
+                    <div class="flex flex-1 pl-0 md:pl-12 w-full">
+                        <div class="glass-card p-6 rounded-2xl w-full md:w-5/6">
+                            <span class="text-brand-success font-mono text-sm">2023 - 2024</span>
+                            <h3 class="text-xl font-bold mt-1">Manara DevOps Track</h3>
+                            <p class="text-slate-400 mb-4 font-semibold">Software Engineer (DevOps Specialization)</p>
+                            <p class="text-sm text-slate-300 leading-relaxed italic">
+                                Engineered containerized architectures that <span class="text-brand-success font-bold">improved system reliability by 70%</span> during peak traffic loads.
+                            </p>
+                        </div>
+                    </div>
                 </div>
             </div>
 
-            <div class="card">
-                <div class="icon">
-                    <i class="fa-brands fa-js"></i>              
-                </div>
-                <div class="info">
-                    <h3>Javascript</h3>
-                    <p>I am an expert in JavaScript, proficient in executing projects and providing educational courses for beginners.</p>
+            <!-- Experience Item 3 -->
+            <div class="relative mb-16">
+                <div class="flex flex-col md:flex-row items-center">
+                    <div class="flex flex-1 md:justify-end pr-0 md:pr-12 w-full">
+                        <div class="glass-card p-6 rounded-2xl w-full md:w-5/6 text-left md:text-right">
+                            <span class="text-slate-400 font-mono text-sm">2022</span>
+                            <h3 class="text-xl font-bold mt-1">ITI Intensive Program</h3>
+                            <p class="text-slate-400 mb-4 font-semibold">Networking & Cloud Foundations</p>
+                            <p class="text-sm text-slate-300 leading-relaxed italic">
+                                Mastered advanced networking protocols and infrastructure security foundations.
+                            </p>
+                        </div>
+                    </div>
+                    <div class="absolute left-0 md:left-1/2 transform -translate-x-1/2 w-4 h-4 bg-slate-500 rounded-full border-4 border-slate-950 z-10 hidden md:block"></div>
+                    <div class="flex-1 hidden md:block"></div>
                 </div>
             </div>
         </div>
-        
     </section>
 
-    <!-- contact -->
-    
-    <section class="contact" id="contact">
-        
-        <div class="contact-text">
-            <h2>Contact Me <br><span>let's work together</span></h2>
-            <div class="contact-list">
-                <li><i class="fa-solid fa-location-dot"></i> Al Fayuom - Egypt </li>
-                <li><i class="fa-solid fa-envelope"></i> raftashrf10@gmail.com</li>
-                <li><i class="fa-solid fa-phone"></i> +201032562780</li>
+    <!-- Projects Section -->
+    <section id="projects" class="py-24 bg-brand-dark">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row justify-between items-end mb-12 gap-4">
+                <div>
+                    <h2 class="text-3xl md:text-4xl font-bold tracking-tight">Project <span class="text-brand-success italic">Architecture</span></h2>
+                    <p class="text-slate-400 mt-2">Production-ready infrastructure as code and containerized solutions.</p>
+                </div>
+                <a href="#" class="text-brand-accent font-mono text-sm hover:underline">View GitHub Repositories <i class="fa-solid fa-arrow-right ml-1"></i></a>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                <!-- Project 1 -->
+                <div class="glass-card rounded-2xl overflow-hidden group">
+                    <div class="h-1 bg-gradient-to-r from-brand-accent to-transparent"></div>
+                    <div class="p-8">
+                        <div class="flex justify-between items-start mb-6">
+                            <h3 class="text-2xl font-bold">Automated EKS Cluster</h3>
+                            <a href="#" class="text-slate-500 hover:text-white transition-colors"><i class="fa-brands fa-github text-2xl"></i></a>
+                        </div>
+                        <p class="text-slate-400 mb-6">Full lifecycle provisioning of an Elastic Kubernetes Service cluster using Terraform with automated node group scaling.</p>
+                        <div class="flex flex-wrap gap-2">
+                            <span class="px-3 py-1 bg-sky-500/10 text-brand-accent text-xs font-mono rounded-full border border-brand-accent/20">AWS EKS</span>
+                            <span class="px-3 py-1 bg-sky-500/10 text-brand-accent text-xs font-mono rounded-full border border-brand-accent/20">Terraform</span>
+                            <span class="px-3 py-1 bg-sky-500/10 text-brand-accent text-xs font-mono rounded-full border border-brand-accent/20">Helm</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Project 2 -->
+                <div class="glass-card rounded-2xl overflow-hidden group">
+                    <div class="h-1 bg-gradient-to-r from-brand-success to-transparent"></div>
+                    <div class="p-8">
+                        <div class="flex justify-between items-start mb-6">
+                            <h3 class="text-2xl font-bold">Dockerized MERN App</h3>
+                            <a href="#" class="text-slate-500 hover:text-white transition-colors"><i class="fa-brands fa-github text-2xl"></i></a>
+                        </div>
+                        <p class="text-slate-400 mb-6">Multi-container architecture for a full-stack MERN application including Nginx reverse proxy and MongoDB persistent volumes.</p>
+                        <div class="flex flex-wrap gap-2">
+                            <span class="px-3 py-1 bg-emerald-500/10 text-brand-success text-xs font-mono rounded-full border border-brand-success/20">Docker</span>
+                            <span class="px-3 py-1 bg-emerald-500/10 text-brand-success text-xs font-mono rounded-full border border-brand-success/20">Compose</span>
+                            <span class="px-3 py-1 bg-emerald-500/10 text-brand-success text-xs font-mono rounded-full border border-brand-success/20">CI/CD</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Project 3 -->
+                <div class="glass-card rounded-2xl overflow-hidden group">
+                    <div class="h-1 bg-gradient-to-r from-brand-accent to-transparent"></div>
+                    <div class="p-8">
+                        <div class="flex justify-between items-start mb-6">
+                            <h3 class="text-2xl font-bold">Secure AWS VPC</h3>
+                            <a href="#" class="text-slate-500 hover:text-white transition-colors"><i class="fa-brands fa-github text-2xl"></i></a>
+                        </div>
+                        <p class="text-slate-400 mb-6">Highly secure multi-AZ VPC design featuring public/private subnets, NAT Gateways, and strict Security Group policies.</p>
+                        <div class="flex flex-wrap gap-2">
+                            <span class="px-3 py-1 bg-sky-500/10 text-brand-accent text-xs font-mono rounded-full border border-brand-accent/20">Networking</span>
+                            <span class="px-3 py-1 bg-sky-500/10 text-brand-accent text-xs font-mono rounded-full border border-brand-accent/20">VPC</span>
+                            <span class="px-3 py-1 bg-sky-500/10 text-brand-accent text-xs font-mono rounded-full border border-brand-accent/20">Security</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Project 4 -->
+                <div class="glass-card rounded-2xl overflow-hidden group">
+                    <div class="h-1 bg-gradient-to-r from-brand-success to-transparent"></div>
+                    <div class="p-8">
+                        <div class="flex justify-between items-start mb-6">
+                            <h3 class="text-2xl font-bold">Serverless Image Processor</h3>
+                            <a href="#" class="text-slate-500 hover:text-white transition-colors"><i class="fa-brands fa-github text-2xl"></i></a>
+                        </div>
+                        <p class="text-slate-400 mb-6">Event-driven architecture using AWS Lambda and S3 to automatically resize and watermark images upon upload.</p>
+                        <div class="flex flex-wrap gap-2">
+                            <span class="px-3 py-1 bg-emerald-500/10 text-brand-success text-xs font-mono rounded-full border border-brand-success/20">Lambda</span>
+                            <span class="px-3 py-1 bg-emerald-500/10 text-brand-success text-xs font-mono rounded-full border border-brand-success/20">S3</span>
+                            <span class="px-3 py-1 bg-emerald-500/10 text-brand-success text-xs font-mono rounded-full border border-brand-success/20">Python</span>
+                        </div>
+                    </div>
+                </div>
             </div>
         </div>
-        <div class="contact-form">
-            <form>
-                <input type="text" placeholder="Enter Your Name" required>
-                <br>
-                <input type="email" placeholder="Enter Your Email" required>
-                <br>
-                <input type="text" placeholder="Enter Your Subject" required>
-                <br>
-                <textarea name="" id="" cols="40" rows="5" placeholder="Enter Your Message" required></textarea>
-                <br>
-                <input type="submit" value="Submit" class="send">
-            </form>
-        </div>
-
     </section>
 
-    <!-- last-text -->
+    <!-- Certifications -->
+    <section id="certs" class="py-24 px-4 bg-brand-surface/30">
+        <div class="max-w-7xl mx-auto">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl font-bold mb-4 italic">Certified_Expertise</h2>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+                <div class="flex items-center gap-4 p-6 glass-card rounded-xl">
+                    <div class="text-brand-accent text-3xl"><i class="fa-brands fa-aws"></i></div>
+                    <div>
+                        <h4 class="font-bold">AWS Solutions Architect</h4>
+                        <p class="text-xs font-mono text-slate-500 uppercase tracking-widest">Associate</p>
+                    </div>
+                </div>
+                <div class="flex items-center gap-4 p-6 glass-card rounded-xl">
+                    <div class="text-brand-success text-3xl"><i class="fa-solid fa-leaf"></i></div>
+                    <div>
+                        <h4 class="font-bold">Nutanix NCP-MCI</h4>
+                        <p class="text-xs font-mono text-slate-500 uppercase tracking-widest">Multi-Cloud Infra</p>
+                    </div>
+                </div>
+                <div class="flex items-center gap-4 p-6 glass-card rounded-xl">
+                    <div class="text-brand-accent text-3xl"><i class="fa-solid fa-microchip"></i></div>
+                    <div>
+                        <h4 class="font-bold">CCNA / CCNP</h4>
+                        <p class="text-xs font-mono text-slate-500 uppercase tracking-widest">Cisco Enterprise</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
 
-    <div class="last-text">
-        <p>Developed with love by Rafat Ashraf © 2023</p>
-    </div>
+    <!-- Footer & Education -->
+    <footer class="py-12 border-t border-white/5">
+        <div class="max-w-7xl mx-auto px-4 text-center">
+            <div class="mb-8">
+                <p class="text-brand-accent font-mono text-sm mb-2">Education</p>
+                <h3 class="text-xl font-bold">B.Sc. in Computer Science</h3>
+                <p class="text-slate-400">Expected Graduation: 2026</p>
+            </div>
+            
+            <div class="flex justify-center gap-6 mb-8 text-slate-500">
+                <a href="#" class="hover:text-brand-accent transition-colors"><i class="fa-brands fa-github"></i></a>
+                <a href="#" class="hover:text-brand-accent transition-colors"><i class="fa-brands fa-linkedin"></i></a>
+                <a href="#" class="hover:text-brand-accent transition-colors"><i class="fa-solid fa-envelope"></i></a>
+            </div>
+            
+            <p class="text-slate-600 text-sm font-mono">
+                &copy; 2024 Rafat Ashraf Koliab | Built with AWS standards in mind.
+            </p>
+        </div>
+    </footer>
 
-    <!-- Scroll-top -->
-
-    <a href="#" class="top"><i class="fa-solid fa-arrow-up"></i></a>
-    
 </body>
 </html>
