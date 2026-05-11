@@ -1,71 +1,43 @@
-# 🌐 Rafat's Portfolio Website (Static Website on AWS)
+# 🌐 Professional Cloud & DevOps Portfolio
+
+![Portfolio Preview](https://github.com/rafat-74/Portfolio/raw/main/preview.png)
+
+## 🎯 Overview
+This is my official professional portfolio, designed to showcase my journey as a **Cloud & DevOps Engineer**. It highlights my expertise in building scalable cloud infrastructures, automating deployments, and implementing event-driven serverless solutions.
+
+> **Live Demo:** [rafat-74.github.io/Portfolio/](https://rafat-74.github.io/Portfolio/)
 
 ---
 
-## 📁 About the Project
+## 🏗️ Hosting Architecture (AWS Best Practices)
+The website isn't just a static page; it's a demonstration of a secure and performant cloud hosting architecture:
 
-This is a personal portfolio website designed to showcase my projects, skills, and contact information. The website is built as a **static website** and is fully hosted on **AWS Cloud**, leveraging key services for performance, scalability, and security.
-
----
-
-## 🗺️ Architecture Diagram
-
-![architecture](img/architecture.png)
+* **Amazon S3:** Host of the static assets (HTML/CSS).
+* **Amazon CloudFront:** Global Content Delivery Network (CDN) for low-latency access and HTTPS termination.
+* **AWS Certificate Manager (ACM):** Provisioning SSL/TLS certificates for end-to-end encryption.
+* **Amazon Route 53:** Scalable DNS management.
 
 ---
 
-## ☁️ Hosting Architecture
-
-The project is deployed using the following AWS services:
-
-- **Amazon S3**: Used to store the static HTML, CSS, and JS files.
-- **Amazon CloudFront**: Acts as a CDN to distribute the website content globally with low latency.
-- **Amazon Route 53**: Manages the custom domain and DNS routing.
-- **(Optional)**: SSL certificate via AWS Certificate Manager for HTTPS support.
+## 🛠️ Technical Stack
+* **Frontend:** Tailwind CSS (Modern Engineering Design), HTML5, JavaScript.
+* **Infrastructure:** AWS (S3, CloudFront, Route 53).
+* **DevOps:** GitHub Actions for automated CI/CD deployments.
 
 ---
 
-## 🧱 Tech Stack
-
-- HTML5, CSS3, JavaScript
-- Git & GitHub for version control
-- AWS (S3, CloudFront, Route 53)
-
----
-
-## 🚀 Deployment Steps on AWS
-
-1. **Create S3 Bucket**  
-   - Enable static website hosting  
-   - Upload all website files (`index.html`, CSS, JS, images, etc.)
-
-2. **Set Bucket Policy**  
-   - Make the bucket publicly accessible by adding a bucket policy.
-
-3. **Set Up CloudFront**  
-   - Create a new CloudFront distribution with the S3 bucket as the origin.  
-   - Enable "Redirect HTTP to HTTPS" if SSL is configured.  
-   - Set default root object to `index.html`.
-
-4. **Register Custom Domain** *(Optional)*  
-   - Use Route 53 to register or configure a custom domain.
-
-5. **Connect Domain with CloudFront**  
-   - Add a new record set in Route 53 pointing to the CloudFront distribution.
-
-6. **(Optional)**: Use AWS Certificate Manager (ACM) to create and validate an SSL certificate for your domain and enable HTTPS.
+## 🚀 Featured Projects (Inside the Portfolio)
+1.  **Automated EKS Cluster:** Full Kubernetes orchestration via Terraform.
+2.  **Serverless Image Pipeline:** Event-driven architecture using Lambda & S3.
+3.  **Secure VPC Design:** Multi-tier network isolation on AWS.
+4.  **Dockerized MERN Stack:** Containerized production-ready eCommerce app.
 
 ---
 
-## 📸 Preview
-
-![Rafat_Web](img/Rafat_Web.png)
+## 📬 Contact Me
+* **LinkedIn:** [linkedin.com/in/rafat-devops](https://linkedin.com/in/rafat-devops)
+* **Email:** [raftashrf17@gmail.com](mailto:raftashrf17@gmail.com)
+* **GitHub:** [@rafat-74](https://github.com/rafat-74)
 
 ---
-
-## 📬 Contact
-
-- **Name**: Rafat Ashraf  
-- **Email**: raftashrf17@gmail.com  
-- **LinkedIn**: [linkedin.com/in/rafat-devops](https://linkedin.com/in/rafat-devops)
-
+<p align="center">Built with ☁️ by Rafat Ashraf</p>
