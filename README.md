@@ -57,6 +57,10 @@ This is my official professional portfolio, built and maintained to showcase my 
 
 ## 💼 Experience & Career Milestones
 
+* **Cloud & DevOps Engineer** | Rwafi Al Ahlam Group *(Nov 2026 – Present)*
+  * Supporting cloud infrastructure and DevOps operations.
+  * Working with infrastructure automation and deployment workflows.
+  * Contributing to cloud-based solutions and website deployment.
 * **DevOps Engineer Trainee** | Digital Egypt Pioneers Initiative (DEPI) *(Jun 2025 – Dec 2025)*
   * Built CI/CD pipelines using GitHub Actions and Jenkins, reducing deployment times by 60%.
   * Automated infrastructure provisioning with Terraform and Kubernetes, improving system reliability by 70%.
